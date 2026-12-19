@@ -469,10 +469,27 @@ Important parameters:
 
 We also release ready-to-evaluate Latent-SFT checkpoints on Hugging Face:
 
-- [`DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10`](https://huggingface.co/DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10)
-- [`DJCheng/Qwen2.5-Math-7B-Latent-SFT-4k-Top10`](https://huggingface.co/DJCheng/Qwen2.5-Math-7B-Latent-SFT-4k-Top10)
+- [`DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-AllVocab`](https://huggingface.co/DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-AllVocab) *(full-vocabulary superposition, matching the EMNLP 2026 Latent-SFT paper)*
+- [`DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10`](https://huggingface.co/DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-Top10) *(top-10 superposition, used as initialization for Latent-GRPO)*
+- [`DJCheng/Qwen2.5-Math-7B-Latent-SFT-4k-Top10`](https://huggingface.co/DJCheng/Qwen2.5-Math-7B-Latent-SFT-4k-Top10) *(top-10 superposition)*
 
-You can evaluate these checkpoints directly with the corresponding Transformer-based or SGLang-based evaluation scripts above.
+You can evaluate the Top-10 checkpoints with the Transformer-based or SGLang-based evaluation scripts above.
+
+#### Evaluating the Full-Vocabulary (`AllVocab`) Checkpoint
+
+Use `eval/eval_latent_model_all_vocab_hf.py` to evaluate `DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-AllVocab` with full-vocabulary superposition:
+
+```bash
+python eval/eval_latent_model_all_vocab_hf.py \
+  --model_path DJCheng/LLaMA3.2-1B-Instruct-Latent-SFT-AllVocab \
+  --data_path data/GSM8k-Aug-test.jsonl \
+  --mp_size 8 \
+  --flash_attn \
+  --score \
+  --output_path results/gsm8k_aug_allvocab.jsonl
+```
+
+For single-GPU or single-question inference, set `--mp_size 1` (remove `--flash_attn` if FlashAttention 2 is unavailable) or pass `--question "How many minutes are in two hours?"` instead of `--data_path`.
 
 ## Citation
 
